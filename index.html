@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="pt-PT"><head><script src="/_sdk/telemetry_sdk.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apresentação Geografia - Copa 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&amp;family=Oswald:wght@500;700&amp;display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #030303;
+            color: #f3f4f6;
+            overflow: hidden;
+            margin: 0;
+        }
+
+        .font-title {
+            font-family: 'Oswald', sans-serif;
+        }
+        
+        /* Fundo Dinâmico Decorado Premium */
+        .bg-decor {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: 
+                radial-gradient(circle at 15% 15%, rgba(255, 223, 0, 0.12), transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(0, 162, 255, 0.12), transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(0, 255, 128, 0.08), transparent 50%);
+            background-size: cover;
+            z-index: -2;
+        }
+
+        .grid-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            opacity: 0.8;
+        }
+
+        /* Animações e Navegação de Slides */
+        .slide-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease-out;
+            opacity: 0;
+            padding: 2rem;
+            box-sizing: border-box;
+            pointer-events: none;
+        }
+
+        .active-slide {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: auto;
+        }
+
+        /* Elementos de Interface de Vidro (Glassmorphism) */
+        .glass-card {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(255, 215, 0, 0.35);
+            box-shadow: 0 25px 50px rgba(255, 215, 0, 0.08);
+        }
+        
+        .gold-glow {
+            text-shadow: 0 0 25px rgba(255, 223, 0, 0.5);
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #FFF176 10%, #FFD54F 50%, #FFB300 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Barras de progresso para IDH */
+        .progress-bar {
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .progress-fill-morocco { width: 68.3%; background: linear-gradient(90deg, #c1272d, #006233); }
+        .progress-fill-haiti { width: 53.5%; background: linear-gradient(90deg, #00209f, #d21034); }
+        .progress-fill-scotland { width: 94.0%; background: linear-gradient(90deg, #005eb8, #ffffff); }
+
+        .slide-photo {
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+        
+        .slide-photo:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+
+        /* Moldura de fotos com efeito neon */
+        .photo-frame {
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+            background: #111;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            transition: border-color 0.3s;
+        }
+
+        .photo-frame:hover {
+            border-color: rgba(255, 215, 0, 0.4);
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.bottom-6{bottom:1.5rem}.left-0{left:0px}.left-4{left:1rem}.right-6{right:1.5rem}.top-0{top:0px}.top-3{top:0.75rem}.-z-10{z-index:-10}.z-10{z-index:10}.z-50{z-index:50}.mb-1{margin-bottom:0.25rem}.mb-12{margin-bottom:3rem}.mb-2{margin-bottom:0.5rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mr-4{margin-right:1rem}.mt-1{margin-top:0.25rem}.mt-16{margin-top:4rem}.mt-2{margin-top:0.5rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.inline{display:inline}.flex{display:flex}.grid{display:grid}.h-1{height:0.25rem}.h-10{height:2.5rem}.h-12{height:3rem}.h-16{height:4rem}.h-24{height:6rem}.h-28{height:7rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-64{height:16rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-full{height:100%}.w-1\/2{width:50%}.w-1\/3{width:33.333333%}.w-10{width:2.5rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-24{width:6rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-full{width:100%}.max-w-4xl{max-width:56rem}.max-w-6xl{max-width:72rem}.flex-1{flex:1 1 0%}.flex-shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}.scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes bounce{0%, 100%{transform:translateY(-25%);animation-timing-function:cubic-bezier(0.8,0,1,1)}50%{transform:none;animation-timing-function:cubic-bezier(0,0,0.2,1)}}.animate-bounce{animation:bounce 1s infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.overflow-hidden{overflow:hidden}.rounded{border-radius:0.25rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l{border-left-width:1px}.border-green-400\/20{border-color:rgb(74 222 128 / 0.2)}.border-red-400\/20{border-color:rgb(248 113 113 / 0.2)}.border-white\/10{border-color:rgb(255 255 255 / 0.1)}.border-white\/15{border-color:rgb(255 255 255 / 0.15)}.border-yellow-400\/20{border-color:rgb(250 204 21 / 0.2)}.bg-green-400\/10{background-color:rgb(74 222 128 / 0.1)}.bg-red-400\/10{background-color:rgb(248 113 113 / 0.1)}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-white\/5{background-color:rgb(255 255 255 / 0.05)}.bg-yellow-400{--tw-bg-opacity:1;background-color:rgb(250 204 21 / var(--tw-bg-opacity, 1))}.bg-yellow-400\/10{background-color:rgb(250 204 21 / 0.1)}.bg-zinc-900{--tw-bg-opacity:1;background-color:rgb(24 24 27 / var(--tw-bg-opacity, 1))}.bg-zinc-900\/90{background-color:rgb(24 24 27 / 0.9)}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.bg-gradient-to-t{background-image:linear-gradient(to top, var(--tw-gradient-stops))}.from-black\/90{--tw-gradient-from:rgb(0 0 0 / 0.9) var(--tw-gradient-from-position);--tw-gradient-to:rgb(0 0 0 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-yellow-400{--tw-gradient-from:#facc15 var(--tw-gradient-from-position);--tw-gradient-to:rgb(250 204 21 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-green-500{--tw-gradient-to:rgb(34 197 94 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #22c55e var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-transparent{--tw-gradient-to:rgb(0 0 0 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), transparent var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-blue-500{--tw-gradient-to:#3b82f6 var(--tw-gradient-to-position)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.object-cover{object-fit:cover}.p-10{padding:2.5rem}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.pb-1{padding-bottom:0.25rem}.pb-2{padding-bottom:0.5rem}.pb-4{padding-bottom:1rem}.pl-4{padding-left:1rem}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-7xl{font-size:4.5rem;line-height:1}.text-\[10px\]{font-size:10px}.text-\[12px\]{font-size:12px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-light{font-weight:300}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-snug{line-height:1.375}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250 / var(--tw-text-opacity, 1))}.text-blue-500{--tw-text-opacity:1;color:rgb(59 130 246 / var(--tw-text-opacity, 1))}.text-gray-300{--tw-text-opacity:1;color:rgb(209 213 219 / var(--tw-text-opacity, 1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128 / var(--tw-text-opacity, 1))}.text-green-400{--tw-text-opacity:1;color:rgb(74 222 128 / var(--tw-text-opacity, 1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113 / var(--tw-text-opacity, 1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.text-sky-400{--tw-text-opacity:1;color:rgb(56 189 248 / var(--tw-text-opacity, 1))}.text-sky-500{--tw-text-opacity:1;color:rgb(14 165 233 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-yellow-400{--tw-text-opacity:1;color:rgb(250 204 21 / var(--tw-text-opacity, 1))}.text-yellow-400\/90{color:rgb(250 204 21 / 0.9)}.text-yellow-500{--tw-text-opacity:1;color:rgb(234 179 8 / var(--tw-text-opacity, 1))}.opacity-30{opacity:0.3}.opacity-60{opacity:0.6}.shadow-\[0_0_15px_rgba\(255\2c 215\2c 0\2c 0\.1\)\]{--tw-shadow:0 0 15px rgba(255,215,0,0.1);--tw-shadow-colored:0 0 15px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.blur-\[3px\]{--tw-blur:blur(3px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[0_0_20px_rgba\(255\2c 215\2c 0\2c 0\.8\)\]{--tw-drop-shadow:drop-shadow(0 0 20px rgba(255,215,0,0.8));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-md{--tw-drop-shadow:drop-shadow(0 4px 3px rgb(0 0 0 / 0.07)) drop-shadow(0 2px 2px rgb(0 0 0 / 0.06));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:bg-zinc-800:hover{--tw-bg-opacity:1;background-color:rgb(39 39 42 / var(--tw-bg-opacity, 1))}@media (min-width: 1024px){.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}}</style><script src="/_sdk/resizing_sdk.js"></script></head>
+<body data-html-import-id="html-import-0" data-template-id="__page-root" style="background: rgb(3, 3, 3);">
+
+    <div class="bg-decor" data-html-import-id="html-import-1"></div>
+    <div class="grid-overlay" data-html-import-id="html-import-2"></div>
+
+    <div class="slide-container" id="slider" data-html-import-id="html-import-3">
+
+        <!-- SLIDE 1: CAPA DA APRESENTAÇÃO -->
+        <div class="slide active-slide" id="slide-0" data-html-import-id="html-import-4" style="transform: translateX(0px);">
+            <div class="relative flex flex-col items-center justify-center text-center max-w-4xl p-10 rounded-3xl overflow-hidden glass-card canva-container" data-html-import-id="html-import-5" data-template-id="div-0" style="background: rgba(10, 10, 10, 0.8);">
+                <!-- Imagem de fundo do Estádio com fallback integrado -->
+                <div class="absolute inset-0 -z-10 opacity-30 scale-105" data-html-import-id="html-import-6">
+                    <img id="bg-stadium" src="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='800' height='600'&gt;&lt;defs&gt;&lt;linearGradient id='g' x1='0%' y1='0%' x2='100%' y2='100%'&gt;&lt;stop offset='0%' stop-color='%23111' /&gt;&lt;stop offset='100%' stop-color='%23222' /&gt;&lt;/linearGradient&gt;&lt;/defs&gt;&lt;rect width='100%' height='100%' fill='url(%23g)'/&gt;&lt;circle cx='400' cy='300' r='150' fill='%2300ff80' opacity='0.05' filter='blur(40px)'/&gt;&lt;/svg&gt;" alt="Estádio de Futebol" class="w-full h-full object-cover filter blur-[3px]" onerror="setFallbackBg(this)" data-html-import-id="html-import-7">
+                </div>
+
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trophy" aria-hidden="true" class="lucide lucide-trophy w-24 h-24 text-yellow-400 mb-6 drop-shadow-[0_0_20px_rgba(255,215,0,0.8)] animate-bounce" data-html-import-id="html-import-8" data-template-id="svg-1"><path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978" data-html-import-id="html-import-9"></path><path d="M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978" data-html-import-id="html-import-10"></path><path d="M18 9h1.5a1 1 0 0 0 0-5H18" data-html-import-id="html-import-11"></path><path d="M4 22h16" data-html-import-id="html-import-12"></path><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" data-html-import-id="html-import-13"></path><path d="M6 9H4.5a1 1 0 0 1 0-5H6" data-html-import-id="html-import-14"></path></svg>
+                <h1 class="font-title text-7xl font-extrabold mb-4 tracking-wider uppercase canva-text" data-html-import-id="html-import-15" data-template-id="h1-2" style="color: rgb(243, 244, 246); font-family: Oswald; font-weight: 800; font-size: 72px;"><canva-inline-text data-template-id="canva-inline-text-3" class="canva-text" style="color: rgb(243, 244, 246); font-family: Oswald; font-weight: 800; font-size: 72px;">COPA DO MUNDO </canva-inline-text><span class="gold-gradient-text gold-glow canva-text" data-html-import-id="html-import-16" data-template-id="span-4">2026</span>
+                </h1>
+                <p class="text-xl text-gray-300 font-light tracking-widest uppercase mb-12 canva-text" data-html-import-id="html-import-17" data-template-id="p-5" style="color: rgb(209, 213, 219); font-weight: 300; font-size: 20px;">GEOGRAFIA, ECONOMIA &amp; CULTURA DAS SELEÇÕES</p>
+                
+                <div class="flex flex-wrap gap-8 justify-center items-center mt-4" data-html-import-id="html-import-18">
+                    <!-- Bandeiras de Alta Confiabilidade (FlagCDN) + Inline SVG de Fallback -->
+                    <div class="flex items-center gap-3 px-5 py-2.5 bg-white/5 rounded-full border border-white/10 shadow-lg canva-container" data-html-import-id="html-import-19" data-template-id="div-6" style="background: rgba(255, 255, 255, 0.05);">
+                        <img class="w-8 h-5 rounded shadow-sm object-cover canva-image" onerror="this.outerHTML=getSvgFlag('morocco')" data-html-import-id="html-import-20" data-template-id="img-7" src="https://flagcdn.com/h40/ma.png" alt="Bandeira Marrocos">
+                        <span class="font-semibold text-sm canva-text" data-html-import-id="html-import-21" data-template-id="span-8" style="color: rgb(243, 244, 246); font-weight: 600; font-size: 14px;">Marrocos</span>
+                    </div>
+                    <div class="flex items-center gap-3 px-5 py-2.5 bg-white/5 rounded-full border border-white/10 shadow-lg canva-container" data-html-import-id="html-import-22" data-template-id="div-9" style="background: rgba(255, 255, 255, 0.05);">
+                        <img class="w-8 h-5 rounded shadow-sm object-cover canva-image" onerror="this.outerHTML=getSvgFlag('haiti')" data-html-import-id="html-import-23" data-template-id="img-10" src="https://flagcdn.com/h40/ht.png" alt="Bandeira Haiti">
+                        <span class="font-semibold text-sm canva-text" data-html-import-id="html-import-24" data-template-id="span-11" style="color: rgb(243, 244, 246); font-weight: 600; font-size: 14px;">Haiti</span>
+                    </div>
+                    <div class="flex items-center gap-3 px-5 py-2.5 bg-white/5 rounded-full border border-white/10 shadow-lg canva-container" data-html-import-id="html-import-25" data-template-id="div-12" style="background: rgba(255, 255, 255, 0.05);">
+                        <img class="w-8 h-5 rounded shadow-sm object-cover canva-image" onerror="this.outerHTML=getSvgFlag('scotland')" data-html-import-id="html-import-26" data-template-id="img-13" src="https://flagcdn.com/h40/gb-sct.png" alt="Bandeira Escócia">
+                        <span class="font-semibold text-sm canva-text" data-html-import-id="html-import-27" data-template-id="span-14" style="color: rgb(243, 244, 246); font-weight: 600; font-size: 14px;">Escócia</span>
+                    </div>
+                </div>
+
+                <div class="mt-16 flex flex-col items-center gap-2" data-html-import-id="html-import-28">
+                    <p class="text-sm text-yellow-400/90 animate-pulse flex items-center gap-2 font-semibold canva-text" data-html-import-id="html-import-29" data-template-id="p-15" style="color: rgba(250, 204, 21, 0.9); font-weight: 600; font-size: 14px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right-circle" aria-hidden="true" class="lucide lucide-arrow-right-circle w-4 h-4" data-html-import-id="html-import-30"><circle cx="12" cy="12" r="10" data-html-import-id="html-import-31"></circle><path d="m12 16 4-4-4-4" data-html-import-id="html-import-32"></path><path d="M8 12h8" data-html-import-id="html-import-33"></path></svg><canva-inline-text data-template-id="canva-inline-text-16" class="canva-text" style="color: rgba(250, 204, 21, 0.9); font-weight: 600; font-size: 14px;">Use as setas do teclado ou use os botões abaixo</canva-inline-text></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: MARROCOS -->
+        <div class="slide" id="slide-1" data-html-import-id="html-import-34" style="transform: translateX(100%);">
+            <div class="w-full max-w-6xl" data-html-import-id="html-import-35">
+                <!-- Header -->
+                <div class="flex items-center justify-between mb-6 border-b border-white/10 pb-4" data-html-import-id="html-import-36">
+                    <div class="flex items-center gap-4" data-html-import-id="html-import-37">
+                        <img class="w-16 h-10 rounded shadow-lg border border-white/10 object-cover canva-image" onerror="this.outerHTML=getSvgFlag('morocco', 'w-16 h-10')" data-html-import-id="html-import-38" data-template-id="img-17" src="https://flagcdn.com/h80/ma.png" alt="Bandeira Marrocos">
+                        <div data-html-import-id="html-import-39">
+                            <span class="text-xs text-red-500 font-bold uppercase tracking-widest canva-text" data-html-import-id="html-import-40" data-template-id="span-18" style="color: rgb(239, 68, 68); font-weight: 700; font-size: 12px;">PARTICIPANTE DA COPA</span>
+                            <h2 class="font-title text-4xl font-extrabold uppercase tracking-wide text-white canva-text" data-html-import-id="html-import-41" data-template-id="h2-19" style="color: rgb(255, 255, 255); font-family: Oswald; font-weight: 800; font-size: 36px;">MARROCOS</h2>
+                        </div>
+                    </div>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="globe" aria-hidden="true" class="lucide lucide-globe w-10 h-10 text-red-500 opacity-60" data-html-import-id="html-import-42" data-template-id="svg-20"><circle cx="12" cy="12" r="10" data-html-import-id="html-import-43"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" data-html-import-id="html-import-44"></path><path d="M2 12h20" data-html-import-id="html-import-45"></path></svg>
+                </div>
+
+                <!-- Content Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6" data-html-import-id="html-import-46">
+                    
+                    <!-- Coluna Visuais (Esquerda) -->
+                    <div class="lg:col-span-7 flex flex-col gap-4" data-html-import-id="html-import-47">
+                        <!-- Mapa e Foto Geográfica -->
+                        <div class="glass-card p-4 h-64 flex items-center justify-center relative overflow-hidden canva-container" data-html-import-id="html-import-48" data-template-id="div-21" style="background: rgba(10, 10, 10, 0.8);">
+                            <span class="absolute top-3 left-4 text-xs font-bold text-red-400 uppercase tracking-widest z-10 canva-text" data-html-import-id="html-import-49" data-template-id="span-22" style="color: rgb(248, 113, 113); font-weight: 700; font-size: 12px;">LOCALIZAÇÃO E GEOGRAFIA</span>
+                            <div class="flex w-full h-full items-center justify-between mt-4 gap-4" data-html-import-id="html-import-50">
+                                <div class="w-1/2 h-full flex flex-col items-center justify-center photo-frame canva-container" data-html-import-id="html-import-51" data-template-id="div-23" style="background: rgb(17, 17, 17);">
+                                    <!-- Imagem real estável com fallback automático de desenho caso falhe -->
+                                    <img class="slide-photo canva-image" onerror="setFallbackPhoto(this, 'morocco')" data-html-import-id="html-import-52" data-template-id="img-24" src="https://images.unsplash.com/photo-1539650116574-8efeb43e2750?auto=format&amp;fit=crop&amp;w=400&amp;h=300&amp;q=80" alt="Marraquexe, Marrocos">
+                                    <span class="text-[10px] text-gray-400 mt-1 canva-text" data-html-import-id="html-import-53" data-template-id="span-25" style="color: rgb(156, 163, 175); font-size: 10px;">Marraquexe (Cidade Imperial)</span>
+                                </div>
+                                <div class="w-1/2 flex flex-col justify-center gap-3 pl-4 border-l border-white/10" data-html-import-id="html-import-54">
+                                    <div class="flex items-center gap-2" data-html-import-id="html-import-55">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="compass" aria-hidden="true" class="lucide lucide-compass w-5 h-5 text-red-500" data-html-import-id="html-import-56" data-template-id="svg-26"><circle cx="12" cy="12" r="10" data-html-import-id="html-import-57"></circle><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" data-html-import-id="html-import-58"></path></svg>
+                                        <span class="text-sm text-gray-400 canva-text" data-html-import-id="html-import-59" data-template-id="span-27" style="color: rgb(156, 163, 175); font-size: 14px;"><canva-inline-text data-template-id="canva-inline-text-28" class="canva-text" style="color: rgb(156, 163, 175); font-size: 14px;">Continente: </canva-inline-text><strong class="text-white canva-text" data-html-import-id="html-import-60" data-template-id="strong-29" style="color: rgb(255, 255, 255); font-weight: 700;">África (Norte)</strong></span>
+                                    </div>
+                                    <div class="flex items-center gap-2" data-html-import-id="html-import-61">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin" aria-hidden="true" class="lucide lucide-map-pin w-5 h-5 text-red-500" data-html-import-id="html-import-62" data-template-id="svg-30"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" data-html-import-id="html-import-63"></path><circle cx="12" cy="10" r="3" data-html-import-id="html-import-64"></circle></svg>
+                                        <span class="text-sm text-gray-400 canva-text" data-html-import-id="html-import-65" data-template-id="span-31" style="color: rgb(156, 163, 175); font-size: 14px;"><canva-inline-text data-template-id="canva-inline-text-32" class="canva-text" style="color: rgb(156, 163, 175); font-size: 14px;">Capital: </canva-inline-text><strong class="text-white canva-text" data-html-import-id="html-import-66" data-template-id="strong-33" style="color: rgb(255, 255, 255); font-weight: 700;">Rabat</strong></span>
+                                    </div>
+                                    <div class="flex items-center gap-2" data-html-import-id="html-import-67">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="navigation" aria-hidden="true" class="lucide lucide-navigation w-5 h-5 text-red-500" data-html-import-id="html-import-68" data-template-id="svg-34"><polygon points="3 11 22 2 13 21 11 13 3 11" data-html-import-id="html-import-69"></polygon></svg>
+                                        <span class="text-sm text-gray-400 canva-text" data-html-import-id="html-import-70" data-template-id="span-35" style="color: rgb(156, 163, 175); font-size: 14px;"><canva-inline-text data-template-id="canva-inline-text-36" class="canva-text" style="color: rgb(156, 163, 175); font-size: 14px;">Mar: </canva-inline-text><strong class="text-white canva-text" data-html-import-id="html-import-71" data-template-id="strong-37" style="color: rgb(255, 255, 255); font-weight: 700;">Mediterrâneo e Atlântico</strong></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Jogador & Camisa -->
+                        <div class="glass-card p-4 flex-grow flex flex-col justify-center relative overflow-hidden canva-container" data-html-import-id="html-import-72" data-template-id="div-38" style="background: rgba(10, 10, 10, 0.8);">
+                            <span class="absolute top-3 left-4 text-xs font-bold text-red-400 uppercase tracking-widest z-10 canva-text" data-html-import-id="html-import-73" data-template-id="span-39" style="color: rgb(248, 113, 113); font-weight: 700; font-size: 12px;">ESTRELA &amp; MANTO OFICIAL</span>
+                            <div class="flex items-center gap-6 mt-6 w-full" data-html-import-id="html-import-74">
+                                <!-- Camisa Oficial (Vetor de Altíssima Resolução - Sempre renderiza!) -->
+                                <div class="w-24 h-28 flex-shrink-0 bg-zinc-900 rounded-xl flex items-center justify-center border border-white/10 p-2 shadow-lg canva-container" data-html-import-id="html-import-75" data-template-id="div-40" style="background: rgb(24, 24, 27);">
+                                    <svg class="w-full h-full filter drop-shadow-md" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" data-html-import-id="html-import-76">
+                                        <!-- Corpo da Camisola Vermelha -->
+                                        <path d="M 30 15 L 70 15 L 88 38 L 76 45 L 70 38 L 70 85 L 30 85 L 30 38 L 24 45 L 12 38 Z" fill="#c1272d" data-html-import-id="html-import-77"></path>
+                                        <!-- Gola e detalhes verdes -->
+                                        <path d="M 40 15 L 50 25 L 60 15 Z" fill="#006233" data-html-import-id="html-import-78"></path>
+                                        <rect x="30" y="80" width="40" height="5" fill="#006233" data-html-import-id="html-import-79"></rect>
+                                        <!-- Estrela de Marrocos (Pentagrama Verde) -->
+                                        <polygon points="50,38 52,45 59,45 54,49 56,56 50,52 44,56 46,49 41,45 48,45" fill="#006233" data-html-import-id="html-import-80"></polygon>
+                                    </svg>
+                                </div>
+                                <!-- Foto do Jogador com Fallback Garantido -->
+                                <div class="w-24 h-28 flex-shrink-0 rounded-xl overflow-hidden border border-white/15 shadow-lg relative photo-frame canva-container" data-html-import-id="html-import-81" data-template-id="div-41" style="background: rgb(17, 17, 17);">
+                                    <img src="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 100 100'&gt;&lt;rect width='100' height='100' fill='%231a1a1a'/&gt;&lt;circle cx='50' cy='30' r='12' fill='%23c1272d'/&gt;&lt;path d='M 30 75 Q 50 45 70 75 Z' fill='%23c1272d'/&gt;&lt;text x='50%25' y='92%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='8' fill='white' font-weight='bold'&gt;HAKIMI&lt;/text&gt;&lt;/svg&gt;" class="w-full h-full object-cover" alt="Jogador Achraf Hakimi" onerror="setFallbackPlayer(this, '#c1272d', 'HAKIMI')" data-html-import-id="html-import-82">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent flex items-end justify-center pb-1" data-html-import-id="html-import-83">
+                                        <span class="text-[10px] font-bold text-yellow-400 canva-text" data-html-import-id="html-import-84" data-template-id="span-42" style="color: rgb(250, 204, 21); font-weight: 700; font-size: 10px;">A. HAKIMI #2</span>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col flex-1" data-html-import-id="html-import-85">
+                                    <span class="text-xs text-yellow-400 font-bold uppercase tracking-wide canva-text" data-html-import-id="html-import-86" data-template-id="span-43" style="color: rgb(250, 204, 21); font-weight: 700; font-size: 12px;">ACHRAF HAKIMI</span>
+                                    <p class="text-[12px] text-gray-300 leading-snug mt-1 canva-text" data-html-import-id="html-import-87" data-template-id="p-44" style="color: rgb(209, 213, 219); font-size: 12px;">Defesa-direito do Paris Saint-Germain e capitão técnico de Marrocos. Liderou a melhor campanha de um país africano na história das Copas.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coluna Dados Socioeconómicos (Direita) -->
+                    <div class="lg:col-span-5 flex flex-col justify-between gap-4" data-html-import-id="html-import-88">
+                        <div class="glass-card p-5 flex items-center gap-4 canva-container" data-html-import-id="html-import-89" data-template-id="div-45" style="background: rgba(10, 10, 10, 0.8);">
+                            <div class="p-4 rounded-xl bg-yellow-400/10 border border-yellow-400/20 text-yellow-400 canva-container" data-html-import-id="html-import-90" data-template-id="div-46" style="background: rgba(250, 204, 21, 0.1); color: rgb(250, 204, 21);">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="coins" aria-hidden="true" class="lucide lucide-coins w-8 h-8" data-html-import-id="html-import-91"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48" data-html-import-id="html-import-92"></path><path d="M15 6h1v4" data-html-import-id="html-import-93"></path><path d="m6.134 14.768.866-.5 2 3.464" data-html-import-id="html-import-94"></path><circle cx="16" cy="8" r="6" data-html-import-id="html-import-95"></circle></svg>
+                            </div>
+                            <div data-html-import-id="html-import-96">
+                                <span class="text-xs text-gray-400 uppercase tracking-widest canva-text" data-html-import-id="html-import-97" data-template-id="span-47" style="color: rgb(156, 163, 175); font-size: 12px;">MOEDA OFICIAL</span>
+                                <h3 class="text-2xl font-bold gold-gradient-text font-title canva-text" data-html-import-id="html-import-98" data-template-id="h3-48" style="font-family: Oswald; font-weight: 700; font-size: 24px;">Dirham Marroquino (MAD)</h3>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-5 canva-container" data-html-import-id="html-import-99" data-template-id="div-49" style="background: rgba(10, 10, 10, 0.8);">
+                            <div class="flex justify-between items-center mb-2" data-html-import-id="html-import-100">
+                                <span class="text-xs text-gray-400 uppercase tracking-widest canva-text" data-html-import-id="html-import-101" data-template-id="span-50" style="color: rgb(156, 163, 175); font-size: 12px;">PIB NOMINAL</span>
+                                <span class="text-xs text-green-400 bg-green-400/10 px-2 py-0.5 rounded border border-green-400/20 canva-text" data-html-import-id="html-import-102" data-template-id="span-51" style="background: rgba(74, 222, 128, 0.1); color: rgb(74, 222, 128); font-size: 12px;">Crescimento Forte</span>
+                            </div>
+                            <div class="flex items-baseline gap-2" data-html-import-id="html-import-103">
+                                <span class="text-3xl font-extrabold font-title canva-text" data-html-import-id="html-import-104" data-template-id="span-52" style="color: rgb(243, 244, 246); font-family: Oswald; font-weight: 800; font-size: 30px;">US$ 154,4</span>
+                                <span class="text-lg font-semibold text-gray-400 font-title canva-text" data-html-import-id="html-import-105" data-template-id="span-53" style="color: rgb(156, 163, 175); font-family: Oswald; font-weight: 600; font-size: 18px;">Mil Milhões</span>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-5 canva-container" data-html-import-id="html-import-106" data-template-id="div-54" style="background: rgba(10, 10, 10, 0.8);">
+                            <div class="flex justify-between items-center mb-2" data-html-import-id="html-import-107">
+                                <span class="text-xs text-gray-400 uppercase tracking-widest canva-text" data-html-import-id="html-import-108" data-template-id="span-55" style="color: rgb(156, 163, 175); font-size: 12px;">ÍNDICE DE DESENVOLVIMENTO HUMANO (IDH)</span>
+                                <span class="text-xs text-yellow-400 bg-yellow-400/10 px-2 py-0.5 rounded border border-yellow-400/20 font-semibold canva-text" data-html-import-id="html-import-109" data-template-id="span-56" style="background: rgba(250, 204, 21, 0.1); color: rgb(250, 204, 21); font-weight: 600; font-size: 12px;">Médio</span>
+                            </div>
+                            <div class="flex items-baseline gap-1 mb-2" data-html-import-id="html-import-110">
+                                <span class="text-4xl font-extrabold font-title text-white canva-text" data-html-import-id="html-import-111" data-template-id="span-57" style="color: rgb(255, 255, 255); font-family: Oswald; font-weight: 800; font-size: 36px;">0.683</span>
+                                <span class="text-xs text-gray-500 canva-text" data-html-import-id="html-import-112" data-template-id="span-58" style="color: rgb(107, 114, 128); font-size: 12px;">/ 1.000</span>
+                            </div>
+                            <div class="progress-bar mb-1 canva-container" data-html-import-id="html-import-113" data-template-id="div-59" style="background: rgba(255, 255, 255, 0.1);"><div class="progress-fill-morocco h-full rounded-full" data-html-import-id="html-import-114"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: HAITI -->
+        <div class="slide" id="slide-2" data-html-import-id="html-import-115" style="transform: translateX(100%);">
+            <div class="w-full max-w-6xl" data-html-import-id="html-import-116">
+                <!-- Header -->
+                <div class="flex items-center justify-between mb-6 border-b border-white/10 pb-4" data-html-import-id="html-import-117">
+                    <div class="flex items-center gap-4" data-html-import-id="html-import-118">
+                        <img class="w-16 h-10 rounded shadow-lg border border-white/10 object-cover canva-image" onerror="this.outerHTML=getSvgFlag('haiti', 'w-16 h-10')" data-html-import-id="html-import-119" data-template-id="img-60" src="https://flagcdn.com/h80/ht.png" alt="Bandeira Haiti">
+                        <div data-html-import-id="html-import-120">
+                            <span class="text-xs text-blue-500 font-bold uppercase tracking-widest canva-text" data-html-import-id="html-import-121" data-template-id="span-61" style="color: rgb(59, 130, 246); font-weight: 700; font-size: 12px;">PARTICIPANTE DA COPA</span>
+                            <h2 class="font-title text-4xl font-extrabold uppercase tracking-wide text-white canva-text" data-html-import-id="html-import-122" data-template-id="h2-62" style="color: rgb(255, 255, 255); font-family: Oswald; font-weight: 800; font-size: 36px;">HAITI</h2>
+                        </div>
+                    </div>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="globe" aria-hidden="true" class="lucide lucide-globe w-10 h-10 text-blue-500 opacity-60" data-html-import-id="html-import-123" data-template-id="svg-63"><circle cx="12" cy="12" r="10" data-html-import-id="html-import-124"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" data-html-import-id="html-import-125"></path><path d="M2 12h20" data-html-import-id="html-import-126"></path></svg>
+                </div>
+
+                <!-- Content Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6" data-html-import-id="html-import-127">
+                    
+                    <!-- Coluna Visuais (Esquerda) -->
+                    <div class="lg:col-span-7 flex flex-col gap-4" data-html-import-id="html-import-128">
+                        <!-- Mapa e Foto Geográfica -->
+                        <div class="glass-card p-4 h-64 flex items-center justify-center relative overflow-hidden canva-container" data-html-import-id="html-import-129" data-template-id="div-64" style="background: rgba(10, 10, 10, 0.8);">
+                            <span class="absolute top-3 left-4 text-xs font-bold text-blue-400 uppercase tracking-widest z-10 canva-text" data-html-import-id="html-import-130" data-template-id="span-65" style="color: rgb(96, 165, 250); font-weight: 700; font-size: 12px;">LOCALIZAÇÃO E GEOGRAFIA</span>
+                            <div class="flex w-full h-full items-center justify-between mt-4 gap-4" data-html-import-id="html-import-131">
+                                <div class="w-1/2 h-full flex flex-col items-center justify-center photo-frame canva-container" data-html-import-id="html-import-132" data-template-id="div-66" style="background: rgb(17, 17, 17);">
+                                    <!-- Imagem real estável com fallback automático de desenho caso falhe -->
+                                    <img class="slide-photo canva-image" onerror="setFallbackPhoto(this, 'haiti')" data-html-import-id="html-import-133" data-template-id="img-67" src="https://images.unsplash.com/photo-1548574505-5e239809ee19?auto=format&amp;fit=crop&amp;w=400&amp;h=300&amp;q=80" alt="Labadee, Haiti">
+                                    <span class="text-[10px] text-gray-400 mt-1 canva-text" data-html-import-id="html-import-134" data-template-id="span-68" style="color: rgb(156, 163, 175); font-size: 10px;">Labadee (Litoral Haitiano)</span>
+                                </div>
+                                <div class="w-1/2 flex flex-col justify-center gap-3 pl-4 border-l border-white/10" data-html-import-id="html-import-135">
+                                    <div class="flex items-center gap-2" data-html-import-id="html-import-136">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="compass" aria-hidden="true" class="lucide lucide-compass w-5 h-5 text-blue-500" data-html-import-id="html-import-137" data-template-id="svg-69"><circle cx="12" cy="12" r="10" data-html-import-id="html-import-138"></circle><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" data-html-import-id="html-import-139"></path></svg>
+                                        <span class="text-sm text-gray-400 canva-text" data-html-import-id="html-import-140" data-template-id="span-70" style="color: rgb(156, 163, 175); font-size: 14px;"><canva-inline-text data-template-id="canva-inline-text-71" class="canva-text" style="color: rgb(156, 163, 175); font-size: 14px;">Continente: </canva-inline-text><strong class="text-white canva-text" data-html-import-id="html-import-141" data-template-id="strong-72" style="color: rgb(255, 255, 255); font-weight: 700;">América Central (Caraíbas)</strong></span>
+                                    </div>
+                                    <div class="flex items-center gap-2" data-html-import-id="html-import-142">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin" aria-hidden="true" class="lucide lucide-map-pin w-5 h-5 text-blue-500" data-html-import-id="html-import-143" data-template-id="svg-73"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" data-html-import-id="html-import-144"></path><circle cx="12" cy="10" r="3" data-html-import-id="html-import-145"></circle></svg>
+                                        <span class="text-sm text-gray-400 canva-text" data-html-import-id="html-import-146" data-template-id="span-74" style="color: rgb(156, 163, 175); font-size: 14px;"><canva-inline-text data-template-id="canva-inline-text-75" class="canva-text" style="color: rgb(156, 163, 175); font-size: 14px;">Capital: </canva-inline-text><strong class="text-white canva-text" data-html-import-id="html-import-147" data-template-id="strong-76" style="color: rgb(255, 255, 255); font-weight: 700;">Porto Príncipe</strong></span>
+                                    </div>
+                                    <div class="flex items-center gap-2" data-html-import-id="html-import-148">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="anchor" aria-hidden="true" class="lucide lucide-anchor w-5 h-5 text-blue-500" data-html-import-id="html-import-149" data-template-id="svg-77"><path d="M12 6v16" data-html-import-id="html-import-150"></path><path d="m19 13 2-1a9 9 0 0 1-18 0l2 1" data-html-import-id="html-import-151"></path><path d="M9 11h6" data-html-import-id="html-import-152"></path><circle cx="12" cy="4" r="2" data-html-import-id="html-import-153"></circle></svg>
+                                        <span class="text-sm text-gray-400 canva-text" data-html-import-id="html-import-154" data-template-id="span-78" style="color: rgb(156, 163, 175); font-size: 14px;"><canva-inline-text data-template-id="canva-inline-text-79" class="canva-text" style="color: rgb(156, 163, 175); font-size: 14px;">Território: </canva-inline-text><strong class="text-white canva-text" data-html-import-id="html-import-155" data-template-id="strong-80" style="color: rgb(255, 255, 255); font-weight: 700;">Parte Ocidental da Ilha de São Domingos</strong></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Jogador & Camisa -->
+                        <div class="glass-card p-4 flex-grow flex flex-col justify-center relative overflow-hidden canva-container" data-html-import-id="html-import-156" data-template-id="div-81" style="background: rgba(10, 10, 10, 0.8);">
+                            <span class="absolute top-3 left-4 text-xs font-bold text-blue-400 uppercase tracking-widest z-10 canva-text" data-html-import-id="html-import-157" data-template-id="span-82" style="color: rgb(96, 165, 250); font-weight: 700; font-size: 12px;">ESTRELA &amp; MANTO OFICIAL</span>
+                            <div class="flex items-center gap-6 mt-6 w-full" data-html-import-id="html-import-158">
+                                <!-- Camisa Oficial (Vetor de Altíssima Resolução - Sempre renderiza!) -->
+                                <div class="w-24 h-28 flex-shrink-0 bg-zinc-900 rounded-xl flex items-center justify-center border border-white/10 p-2 shadow-lg canva-container" data-html-import-id="html-import-159" data-template-id="div-83" style="background: rgb(24, 24, 27);">
+                                    <svg class="w-full h-full filter drop-shadow-md" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" data-html-import-id="html-import-160">
+                                        <!-- Metade superior Azul, metade inferior Vermelha -->
+                                        <path d="M 30 15 L 70 15 L 88 38 L 76 45 L 70 38 L 70 85 L 30 85 L 30 38 L 24 45 L 12 38 Z" fill="#00209f" data-html-import-id="html-import-161"></path>
+                                        <path d="M 30 50 L 70 50 L 70 85 L 30 85 Z" fill="#d21034" data-html-import-id="html-import-162"></path>
+                                        <path d="M 40 15 L 50 25 L 60 15 Z" fill="#ffffff" data-html-import-id="html-import-163"></path>
+                                        <!-- Escudo simples no peito -->
+                                        <rect x="42" y="32" width="16" height="12" fill="#ffffff" stroke="#d21034" stroke-width="1" data-html-import-id="html-import-164"></rect>
+                                        <circle cx="50" cy="38" r="3" fill="#006233" data-html-import-id="html-import-165"></circle>
+                                    </svg>
+                                </div>
+                                <!-- Foto do Jogador com Fallback Garantido -->
+                                <div class="w-24 h-28 flex-shrink-0 rounded-xl overflow-hidden border border-white/15 shadow-lg relative photo-frame canva-container" data-html-import-id="html-import-166" data-template-id="div-84" style="background: rgb(17, 17, 17);">
+                                    <img src="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 100 100'&gt;&lt;rect width='100' height='100' fill='%231a1a1a'/&gt;&lt;circle cx='50' cy='30' r='12' fill='%2300209f'/&gt;&lt;path d='M 30 75 Q 50 45 70 75 Z' fill='%2300209f'/&gt;&lt;text x='50%25' y='92%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='8' fill='white' font-weight='bold'&gt;NAZON&lt;/text&gt;&lt;/svg&gt;" class="w-full h-full object-cover" alt="Jogador Duckens Nazon" onerror="setFallbackPlayer(this, '#00209f', 'NAZON')" data-html-import-id="html-import-167">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent flex items-end justify-center pb-1" data-html-import-id="html-import-168">
+                                        <span class="text-[10px] font-bold text-yellow-400 canva-text" data-html-import-id="html-import-169" data-template-id="span-85" style="color: rgb(250, 204, 21); font-weight: 700; font-size: 10px;">D. NAZON #9</span>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col flex-1" data-html-import-id="html-import-170">
+                                    <span class="text-xs text-yellow-400 font-bold uppercase tracking-wide canva-text" data-html-import-id="html-import-171" data-template-id="span-86" style="color: rgb(250, 204, 21); font-weight: 700; font-size: 12px;">DUCKENS NAZON</span>
+                                    <p class="text-[12px] text-gray-300 leading-snug mt-1 canva-text" data-html-import-id="html-import-172" data-template-id="p-87" style="color: rgb(209, 213, 219); font-size: 12px;">O maior ponta-de-lança moderno do Haiti. Conhecido internacionalmente como o goleador "O Granadeiro", liderando a seleção.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coluna Dados Socioeconómicos (Direita) -->
+                    <div class="lg:col-span-5 flex flex-col justify-between gap-4" data-html-import-id="html-import-173">
+                        <div class="glass-card p-5 flex items-center gap-4 canva-container" data-html-import-id="html-import-174" data-template-id="div-88" style="background: rgba(10, 10, 10, 0.8);">
+                            <div class="p-4 rounded-xl bg-yellow-400/10 border border-yellow-400/20 text-yellow-400 canva-container" data-html-import-id="html-import-175" data-template-id="div-89" style="background: rgba(250, 204, 21, 0.1); color: rgb(250, 204, 21);">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="coins" aria-hidden="true" class="lucide lucide-coins w-8 h-8" data-html-import-id="html-import-176"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48" data-html-import-id="html-import-177"></path><path d="M15 6h1v4" data-html-import-id="html-import-178"></path><path d="m6.134 14.768.866-.5 2 3.464" data-html-import-id="html-import-179"></path><circle cx="16" cy="8" r="6" data-html-import-id="html-import-180"></circle></svg>
+                            </div>
+                            <div data-html-import-id="html-import-181">
+                                <span class="text-xs text-gray-400 uppercase tracking-widest canva-text" data-html-import-id="html-import-182" data-template-id="span-90" style="color: rgb(156, 163, 175); font-size: 12px;">MOEDA OFICIAL</span>
+                                <h3 class="text-2xl font-bold gold-gradient-text font-title canva-text" data-html-import-id="html-import-183" data-template-id="h3-91" style="font-family: Oswald; font-weight: 700; font-size: 24px;">Gourde Haitiano (HTG)</h3>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-5 canva-container" data-html-import-id="html-import-184" data-template-id="div-92" style="background: rgba(10, 10, 10, 0.8);">
+                            <div class="flex justify-between items-center mb-2" data-html-import-id="html-import-185">
+                                <span class="text-xs text-gray-400 uppercase tracking-widest canva-text" data-html-import-id="html-import-186" data-template-id="span-93" style="color: rgb(156, 163, 175); font-size: 12px;">PIB NOMINAL</span>
+                                <span class="text-xs text-red-400 bg-red-400/10 px-2 py-0.5 rounded border border-red-400/20 canva-text" data-html-import-id="html-import-187" data-template-id="span-94" style="background: rgba(248, 113, 113, 0.1); color: rgb(248, 113, 113); font-size: 12px;">Em Desenvolvimento</span>
+                            </div>
+                            <div class="flex items-baseline gap-2" data-html-import-id="html-import-188">
+                                <span class="text-3xl font-extrabold font-title canva-text" data-html-import-id="html-import-189" data-template-id="span-95" style="color: rgb(243, 244, 246); font-family: Oswald; font-weight: 800; font-size: 30px;">US$ 25,2</span>
+                                <span class="text-lg font-semibold text-gray-400 font-title canva-text" data-html-import-id="html-import-190" data-template-id="span-96" style="color: rgb(156, 163, 175); font-family: Oswald; font-weight: 600; font-size: 18px;">Mil Milhões</span>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-5 canva-container" data-html-import-id="html-import-191" data-template-id="div-97" style="background: rgba(10, 10, 10, 0.8);">
+                            <div class="flex justify-between items-center mb-2" data-html-import-id="html-import-192">
+                                <span class="text-xs text-gray-400 uppercase tracking-widest canva-text" data-html-import-id="html-import-193" data-template-id="span-98" style="color: rgb(156, 163, 175); font-size: 12px;">ÍNDICE DE DESENVOLVIMENTO HUMANO (IDH)</span>
+                                <span class="text-xs text-red-400 bg-red-400/10 px-2 py-0.5 rounded border border-red-400/20 font-semibold canva-text" data-html-import-id="html-import-194" data-template-id="span-99" style="background: rgba(248, 113, 113, 0.1); color: rgb(248, 113, 113); font-weight: 600; font-size: 12px;">Baixo</span>
+                            </div>
+                            <div class="flex items-baseline gap-1 mb-2" data-html-import-id="html-import-195">
+                                <span class="text-4xl font-extrabold font-title text-white canva-text" data-html-import-id="html-import-196" data-template-id="span-100" style="color: rgb(255, 255, 255); font-family: Oswald; font-weight: 800; font-size: 36px;">0.535</span>
+                                <span class="text-xs text-gray-500 canva-text" data-html-import-id="html-import-197" data-template-id="span-101" style="color: rgb(107, 114, 128); font-size: 12px;">/ 1.000</span>
+                            </div>
+                            <div class="progress-bar mb-1 canva-container" data-html-import-id="html-import-198" data-template-id="div-102" style="background: rgba(255, 255, 255, 0.1);"><div class="progress-fill-haiti h-full rounded-full" data-html-import-id="html-import-199"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: ESCÓCIA -->
+        <div class="slide" id="slide-3" data-html-import-id="html-import-200" style="transform: translateX(100%);">
+            <div class="w-full max-w-6xl" data-html-import-id="html-import-201">
+                <!-- Header -->
+                <div class="flex items-center justify-between mb-6 border-b border-white/10 pb-4" data-html-import-id="html-import-202">
+                    <div class="flex items-center gap-4" data-html-import-id="html-import-203">
+                        <img class="w-16 h-10 rounded shadow-lg border border-white/10 object-cover canva-image" onerror="this.outerHTML=getSvgFlag('scotland', 'w-16 h-10')" data-html-import-id="html-import-204" data-template-id="img-103" src="https://flagcdn.com/h80/gb-sct.png" alt="Bandeira Escócia">
+                        <div data-html-import-id="html-import-205">
+                            <span class="text-xs text-sky-500 font-bold uppercase tracking-widest canva-text" data-html-import-id="html-import-206" data-template-id="span-104" style="color: rgb(14, 165, 233); font-weight: 700; font-size: 12px;">PARTICIPANTE DA COPA</span>
+                            <h2 class="font-title text-4xl font-extrabold uppercase tracking-wide text-white canva-text" data-html-import-id="html-import-207" data-template-id="h2-105" style="color: rgb(255, 255, 255); font-family: Oswald; font-weight: 800; font-size: 36px;">ESCÓCIA</h2>
+                        </div>
+                    </div>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="globe" aria-hidden="true" class="lucide lucide-globe w-10 h-10 text-sky-500 opacity-60" data-html-import-id="html-import-208" data-template-id="svg-106"><circle cx="12" cy="12" r="10" data-html-import-id="html-import-209"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" data-html-import-id="html-import-210"></path><path d="M2 12h20" data-html-import-id="html-import-211"></path></svg>
+                </div>
+
+                <!-- Content Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6" data-html-import-id="html-import-212">
+                    
+                    <!-- Coluna Visuais (Esquerda) -->
+                    <div class="lg:col-span-7 flex flex-col gap-4" data-html-import-id="html-import-213">
+                        <!-- Mapa e Foto Geográfica -->
+                        <div class="glass-card p-4 h-64 flex items-center justify-center relative overflow-hidden canva-container" data-html-import-id="html-import-214" data-template-id="div-107" style="background: rgba(10, 10, 10, 0.8);">
+                            <span class="absolute top-3 left-4 text-xs font-bold text-sky-400 uppercase tracking-widest z-10 canva-text" data-html-import-id="html-import-215" data-template-id="span-108" style="color: rgb(56, 189, 248); font-weight: 700; font-size: 12px;">LOCALIZAÇÃO E GEOGRAFIA</span>
+                            <div class="flex w-full h-full items-center justify-between mt-4 gap-4" data-html-import-id="html-import-216">
+                                <div class="w-1/2 h-full flex flex-col items-center justify-center photo-frame canva-container" data-html-import-id="html-import-217" data-template-id="div-109" style="background: rgb(17, 17, 17);">
+                                    <!-- Imagem real estável com fallback automático de desenho caso falhe -->
+                                    <img class="slide-photo canva-image" onerror="setFallbackPhoto(this, 'scotland')" data-html-import-id="html-import-218" data-template-id="img-110" src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&amp;fit=crop&amp;w=400&amp;h=300&amp;q=80" alt="Castelo de Edimburgo, Escócia">
+                                    <span class="text-[10px] text-gray-400 mt-1 canva-text" data-html-import-id="html-import-219" data-template-id="span-111" style="color: rgb(156, 163, 175); font-size: 10px;">Edimburgo (Castelo Medieval)</span>
+                                </div>
+                                <div class="w-1/2 flex flex-col justify-center gap-3 pl-4 border-l border-white/10" data-html-import-id="html-import-220">
+                                    <div class="flex items-center gap-2" data-html-import-id="html-import-221">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="compass" aria-hidden="true" class="lucide lucide-compass w-5 h-5 text-sky-500" data-html-import-id="html-import-222" data-template-id="svg-112"><circle cx="12" cy="12" r="10" data-html-import-id="html-import-223"></circle><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" data-html-import-id="html-import-224"></path></svg>
+                                        <span class="text-sm text-gray-400 canva-text" data-html-import-id="html-import-225" data-template-id="span-113" style="color: rgb(156, 163, 175); font-size: 14px;"><canva-inline-text data-template-id="canva-inline-text-114" class="canva-text" style="color: rgb(156, 163, 175); font-size: 14px;">Continente: </canva-inline-text><strong class="text-white canva-text" data-html-import-id="html-import-226" data-template-id="strong-115" style="color: rgb(255, 255, 255); font-weight: 700;">Europa (Norte)</strong></span>
+                                    </div>
+                                    <div class="flex items-center gap-2" data-html-import-id="html-import-227">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin" aria-hidden="true" class="lucide lucide-map-pin w-5 h-5 text-sky-500" data-html-import-id="html-import-228" data-template-id="svg-116"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" data-html-import-id="html-import-229"></path><circle cx="12" cy="10" r="3" data-html-import-id="html-import-230"></circle></svg>
+                                        <span class="text-sm text-gray-400 canva-text" data-html-import-id="html-import-231" data-template-id="span-117" style="color: rgb(156, 163, 175); font-size: 14px;"><canva-inline-text data-template-id="canva-inline-text-118" class="canva-text" style="color: rgb(156, 163, 175); font-size: 14px;">Capital: </canva-inline-text><strong class="text-white canva-text" data-html-import-id="html-import-232" data-template-id="strong-119" style="color: rgb(255, 255, 255); font-weight: 700;">Edimburgo</strong></span>
+                                    </div>
+                                    <div class="flex items-center gap-2" data-html-import-id="html-import-233">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shield" aria-hidden="true" class="lucide lucide-shield w-5 h-5 text-sky-500" data-html-import-id="html-import-234" data-template-id="svg-120"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" data-html-import-id="html-import-235"></path></svg>
+                                        <span class="text-sm text-gray-400 canva-text" data-html-import-id="html-import-236" data-template-id="span-121" style="color: rgb(156, 163, 175); font-size: 14px;"><canva-inline-text data-template-id="canva-inline-text-122" class="canva-text" style="color: rgb(156, 163, 175); font-size: 14px;">Integrado no: </canva-inline-text><strong class="text-white canva-text" data-html-import-id="html-import-237" data-template-id="strong-123" style="color: rgb(255, 255, 255); font-weight: 700;">Reino Unido</strong></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Jogador & Camisa -->
+                        <div class="glass-card p-4 flex-grow flex flex-col justify-center relative overflow-hidden canva-container" data-html-import-id="html-import-238" data-template-id="div-124" style="background: rgba(10, 10, 10, 0.8);">
+                            <span class="absolute top-3 left-4 text-xs font-bold text-sky-400 uppercase tracking-widest z-10 canva-text" data-html-import-id="html-import-239" data-template-id="span-125" style="color: rgb(56, 189, 248); font-weight: 700; font-size: 12px;">ESTRELA &amp; MANTO OFICIAL</span>
+                            <div class="flex items-center gap-6 mt-6 w-full" data-html-import-id="html-import-240">
+                                <!-- Camisa Oficial (Vetor de Altíssima Resolução - Sempre renderiza!) -->
+                                <div class="w-24 h-28 flex-shrink-0 bg-zinc-900 rounded-xl flex items-center justify-center border border-white/10 p-2 shadow-lg canva-container" data-html-import-id="html-import-241" data-template-id="div-126" style="background: rgb(24, 24, 27);">
+                                    <svg class="w-full h-full filter drop-shadow-md" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" data-html-import-id="html-import-242">
+                                        <!-- Azul Escuro com Cruz Escocesa branca -->
+                                        <path d="M 30 15 L 70 15 L 88 38 L 76 45 L 70 38 L 70 85 L 30 85 L 30 38 L 24 45 L 12 38 Z" fill="#001F3F" stroke="#ffffff" stroke-width="1" data-html-import-id="html-import-243"></path>
+                                        <path d="M 40 15 L 50 25 L 60 15 Z" fill="#ffffff" opacity="0.2" data-html-import-id="html-import-244"></path>
+                                        <!-- Cruz de Santo André no peito esquerdo -->
+                                        <rect x="35" y="32" width="12" height="10" fill="#005eb8" stroke="#ffffff" stroke-width="0.8" data-html-import-id="html-import-245"></rect>
+                                        <line x1="35" y1="32" x2="47" y2="42" stroke="#ffffff" stroke-width="1.2" data-html-import-id="html-import-246"></line>
+                                        <line x1="47" y1="32" x2="35" y2="42" stroke="#ffffff" stroke-width="1.2" data-html-import-id="html-import-247"></line>
+                                    </svg>
+                                </div>
+                                <!-- Foto do Jogador com Fallback Garantido -->
+                                <div class="w-24 h-28 flex-shrink-0 rounded-xl overflow-hidden border border-white/15 shadow-lg relative photo-frame canva-container" data-html-import-id="html-import-248" data-template-id="div-127" style="background: rgb(17, 17, 17);">
+                                    <img src="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 100 100'&gt;&lt;rect width='100' height='100' fill='%231a1a1a'/&gt;&lt;circle cx='50' cy='30' r='12' fill='%23001F3F'/&gt;&lt;path d='M 30 75 Q 50 45 70 75 Z' fill='%23001F3F'/&gt;&lt;text x='50%25' y='92%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='8' fill='white' font-weight='bold'&gt;ROBERTSON&lt;/text&gt;&lt;/svg&gt;" class="w-full h-full object-cover" alt="Jogador Andy Robertson" onerror="setFallbackPlayer(this, '#001F3F', 'ROBERTSON')" data-html-import-id="html-import-249">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent flex items-end justify-center pb-1" data-html-import-id="html-import-250">
+                                        <span class="text-[10px] font-bold text-yellow-400 canva-text" data-html-import-id="html-import-251" data-template-id="span-128" style="color: rgb(250, 204, 21); font-weight: 700; font-size: 10px;">A. ROBERTSON #3</span>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col flex-1" data-html-import-id="html-import-252">
+                                    <span class="text-xs text-yellow-400 font-bold uppercase tracking-wide canva-text" data-html-import-id="html-import-253" data-template-id="span-129" style="color: rgb(250, 204, 21); font-weight: 700; font-size: 12px;">ANDY ROBERTSON</span>
+                                    <p class="text-[12px] text-gray-300 leading-snug mt-1 canva-text" data-html-import-id="html-import-254" data-template-id="p-130" style="color: rgb(209, 213, 219); font-size: 12px;">O enérgico capitão escocês e lateral-esquerdo titular do Liverpool FC. Símbolo do espírito de raça e determinação tática da equipe.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coluna Dados Socioeconómicos (Direita) -->
+                    <div class="lg:col-span-5 flex flex-col justify-between gap-4" data-html-import-id="html-import-255">
+                        <div class="glass-card p-5 flex items-center gap-4 canva-container" data-html-import-id="html-import-256" data-template-id="div-131" style="background: rgba(10, 10, 10, 0.8);">
+                            <div class="p-4 rounded-xl bg-yellow-400/10 border border-yellow-400/20 text-yellow-400 canva-container" data-html-import-id="html-import-257" data-template-id="div-132" style="background: rgba(250, 204, 21, 0.1); color: rgb(250, 204, 21);">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="coins" aria-hidden="true" class="lucide lucide-coins w-8 h-8" data-html-import-id="html-import-258"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48" data-html-import-id="html-import-259"></path><path d="M15 6h1v4" data-html-import-id="html-import-260"></path><path d="m6.134 14.768.866-.5 2 3.464" data-html-import-id="html-import-261"></path><circle cx="16" cy="8" r="6" data-html-import-id="html-import-262"></circle></svg>
+                            </div>
+                            <div data-html-import-id="html-import-263">
+                                <span class="text-xs text-gray-400 uppercase tracking-widest canva-text" data-html-import-id="html-import-264" data-template-id="span-133" style="color: rgb(156, 163, 175); font-size: 12px;">MOEDA OFICIAL</span>
+                                <h3 class="text-2xl font-bold gold-gradient-text font-title canva-text" data-html-import-id="html-import-265" data-template-id="h3-134" style="font-family: Oswald; font-weight: 700; font-size: 24px;">Libra Esterlina (GBP)</h3>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-5 canva-container" data-html-import-id="html-import-266" data-template-id="div-135" style="background: rgba(10, 10, 10, 0.8);">
+                            <div class="flex justify-between items-center mb-2" data-html-import-id="html-import-267">
+                                <span class="text-xs text-gray-400 uppercase tracking-widest canva-text" data-html-import-id="html-import-268" data-template-id="span-136" style="color: rgb(156, 163, 175); font-size: 12px;">PIB ESTIMADO</span>
+                                <span class="text-xs text-green-400 bg-green-400/10 px-2 py-0.5 rounded border border-green-400/20 canva-text" data-html-import-id="html-import-269" data-template-id="span-137" style="background: rgba(74, 222, 128, 0.1); color: rgb(74, 222, 128); font-size: 12px;">Economia Alta</span>
+                            </div>
+                            <div class="flex items-baseline gap-2" data-html-import-id="html-import-270">
+                                <span class="text-3xl font-extrabold font-title canva-text" data-html-import-id="html-import-271" data-template-id="span-138" style="color: rgb(243, 244, 246); font-family: Oswald; font-weight: 800; font-size: 30px;">US$ 305,9</span>
+                                <span class="text-lg font-semibold text-gray-400 font-title canva-text" data-html-import-id="html-import-272" data-template-id="span-139" style="color: rgb(156, 163, 175); font-family: Oswald; font-weight: 600; font-size: 18px;">Mil Milhões</span>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-5 canva-container" data-html-import-id="html-import-273" data-template-id="div-140" style="background: rgba(10, 10, 10, 0.8);">
+                            <div class="flex justify-between items-center mb-2" data-html-import-id="html-import-274">
+                                <span class="text-xs text-gray-400 uppercase tracking-widest canva-text" data-html-import-id="html-import-275" data-template-id="span-141" style="color: rgb(156, 163, 175); font-size: 12px;">ÍNDICE DE DESENVOLVIMENTO HUMANO (IDH)</span>
+                                <span class="text-xs text-green-400 bg-green-400/10 px-2 py-0.5 rounded border border-green-400/20 font-semibold canva-text" data-html-import-id="html-import-276" data-template-id="span-142" style="background: rgba(74, 222, 128, 0.1); color: rgb(74, 222, 128); font-weight: 600; font-size: 12px;">Muito Alto</span>
+                            </div>
+                            <div class="flex items-baseline gap-1 mb-2" data-html-import-id="html-import-277">
+                                <span class="text-4xl font-extrabold font-title text-white canva-text" data-html-import-id="html-import-278" data-template-id="span-143" style="color: rgb(255, 255, 255); font-family: Oswald; font-weight: 800; font-size: 36px;">0.940</span>
+                                <span class="text-xs text-gray-500 canva-text" data-html-import-id="html-import-279" data-template-id="span-144" style="color: rgb(107, 114, 128); font-size: 12px;">/ 1.000</span>
+                            </div>
+                            <div class="progress-bar mb-1 canva-container" data-html-import-id="html-import-280" data-template-id="div-145" style="background: rgba(255, 255, 255, 0.1);"><div class="progress-fill-scotland h-full rounded-full" data-html-import-id="html-import-281"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: DESAFIO DE PALPITES (RESULTADOS DA COPA) -->
+        <div class="slide" id="slide-4" data-html-import-id="html-import-282" style="transform: translateX(100%);">
+            <h2 class="font-title text-5xl font-extrabold mb-8 text-center uppercase tracking-widest text-white canva-text" data-html-import-id="html-import-283" data-template-id="h2-146" style="color: rgb(255, 255, 255); font-family: Oswald; font-weight: 800; font-size: 48px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="swords" aria-hidden="true" class="lucide lucide-swords inline w-12 h-12 text-yellow-400 mr-4 pb-2 animate-pulse" data-html-import-id="html-import-284" data-template-id="svg-147"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5" data-html-import-id="html-import-285"></polyline><line x1="13" x2="19" y1="19" y2="13" data-html-import-id="html-import-286"></line><line x1="16" x2="20" y1="16" y2="20" data-html-import-id="html-import-287"></line><line x1="19" x2="21" y1="21" y2="19" data-html-import-id="html-import-288"></line><polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5" data-html-import-id="html-import-289"></polyline><line x1="5" x2="9" y1="14" y2="18" data-html-import-id="html-import-290"></line><line x1="7" x2="4" y1="17" y2="20" data-html-import-id="html-import-291"></line><line x1="3" x2="5" y1="19" y2="21" data-html-import-id="html-import-292"></line></svg><canva-inline-text data-template-id="canva-inline-text-148" class="canva-text" style="color: rgb(255, 255, 255); font-family: Oswald; font-weight: 800; font-size: 48px;"> DESAFIO: </canva-inline-text><span class="gold-gradient-text gold-glow canva-text" data-html-import-id="html-import-293" data-template-id="span-149">RESULTADOS &amp; PREVISÕES</span>
+            </h2>
+            
+            <div class="flex flex-col gap-6 w-full max-w-4xl" data-html-import-id="html-import-294">
+                <!-- Jogo 1 -->
+                <div class="glass-card p-6 relative overflow-hidden canva-container" data-html-import-id="html-import-295" data-template-id="div-150" style="background: rgba(10, 10, 10, 0.8);">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-yellow-400 via-green-500 to-blue-500" data-html-import-id="html-import-296"></div>
+                    <div class="flex justify-between items-center mb-4" data-html-import-id="html-import-297">
+                        <span class="text-xs font-bold tracking-widest text-gray-400 uppercase canva-text" data-html-import-id="html-import-298" data-template-id="span-151" style="color: rgb(156, 163, 175); font-weight: 700; font-size: 12px;">FASE DE GRUPOS - RODADA 2 | GRUPO C</span>
+                        <span class="text-xs font-bold bg-white/10 px-3 py-1 rounded-full text-gray-300 canva-text" data-html-import-id="html-import-299" data-template-id="span-152" style="background: rgba(255, 255, 255, 0.1); color: rgb(209, 213, 219); font-weight: 700; font-size: 12px;">Data Oficial: 19/06/2026</span>
+                    </div>
+                    <div class="flex items-center justify-between" data-html-import-id="html-import-300">
+                        <!-- Brasil -->
+                        <div class="flex flex-col items-center gap-2 w-1/3" data-html-import-id="html-import-301">
+                            <!-- Bandeira do Brasil Inteligente -->
+                            <img class="w-14 h-9 rounded shadow-md border border-white/10 object-cover canva-image" onerror="this.outerHTML=getSvgFlag('brazil', 'w-14 h-9')" data-html-import-id="html-import-302" data-template-id="img-153" src="https://flagcdn.com/h80/br.png" alt="Bandeira do Brasil">
+                            <span class="text-xl font-bold font-title text-yellow-400 canva-text" data-html-import-id="html-import-303" data-template-id="span-154" style="color: rgb(250, 204, 21); font-family: Oswald; font-weight: 700; font-size: 20px;">BRASIL</span>
+                        </div>
+                        
+                        <!-- Placar -->
+                        <div class="flex flex-col items-center justify-center w-1/3" data-html-import-id="html-import-304">
+                            <div class="flex items-center gap-4" data-html-import-id="html-import-305">
+                                <div class="w-14 h-16 bg-zinc-900 rounded-lg border border-white/10 flex items-center justify-center text-3xl font-extrabold text-yellow-400 shadow-[0_0_15px_rgba(255,215,0,0.1)] canva-container" data-html-import-id="html-import-306" data-template-id="div-155" style="background: rgb(24, 24, 27); color: rgb(250, 204, 21); font-weight: 800; font-size: 30px;">3</div>
+                                <span class="text-xl text-gray-500 font-light canva-text" data-html-import-id="html-import-307" data-template-id="span-156" style="color: rgb(107, 114, 128); font-weight: 300; font-size: 20px;">×</span>
+                                <div class="w-14 h-16 bg-zinc-900 rounded-lg border border-white/10 flex items-center justify-center text-3xl font-extrabold text-white canva-container" data-html-import-id="html-import-308" data-template-id="div-157" style="background: rgb(24, 24, 27); color: rgb(255, 255, 255); font-weight: 800; font-size: 30px;">0</div>
+                            </div>
+                            <span class="text-[10px] text-green-400 uppercase font-semibold mt-2 tracking-wider text-center canva-text" data-html-import-id="html-import-309" data-template-id="span-158" style="color: rgb(74, 222, 128); font-weight: 600; font-size: 10px;">PALPITE CONVICTO</span>
+                        </div>
+
+                        <!-- Haiti -->
+                        <div class="flex flex-col items-center gap-2 w-1/3" data-html-import-id="html-import-310">
+                            <img class="w-14 h-9 rounded shadow-md border border-white/10 object-cover canva-image" onerror="this.outerHTML=getSvgFlag('haiti', 'w-14 h-9')" data-html-import-id="html-import-311" data-template-id="img-159" src="https://flagcdn.com/h80/ht.png" alt="Bandeira do Haiti">
+                            <span class="text-xl font-bold font-title text-white canva-text" data-html-import-id="html-import-312" data-template-id="span-160" style="color: rgb(255, 255, 255); font-family: Oswald; font-weight: 700; font-size: 20px;">HAITI</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jogo 2 -->
+                <div class="glass-card p-6 relative overflow-hidden canva-container" data-html-import-id="html-import-313" data-template-id="div-161" style="background: rgba(10, 10, 10, 0.8);">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-yellow-400 via-green-500 to-blue-500" data-html-import-id="html-import-314"></div>
+                    <div class="flex justify-between items-center mb-4" data-html-import-id="html-import-315">
+                        <span class="text-xs font-bold tracking-widest text-gray-400 uppercase canva-text" data-html-import-id="html-import-316" data-template-id="span-162" style="color: rgb(156, 163, 175); font-weight: 700; font-size: 12px;">FASE DE GRUPOS - RODADA 3 | GRUPO C</span>
+                        <span class="text-xs font-bold bg-white/10 px-3 py-1 rounded-full text-gray-300 canva-text" data-html-import-id="html-import-317" data-template-id="span-163" style="background: rgba(255, 255, 255, 0.1); color: rgb(209, 213, 219); font-weight: 700; font-size: 12px;">Data Oficial: 24/06/2026</span>
+                    </div>
+                    <div class="flex items-center justify-between" data-html-import-id="html-import-318">
+                        <!-- Brasil -->
+                        <div class="flex flex-col items-center gap-2 w-1/3" data-html-import-id="html-import-319">
+                            <img class="w-14 h-9 rounded shadow-md border border-white/10 object-cover canva-image" onerror="this.outerHTML=getSvgFlag('brazil', 'w-14 h-9')" data-html-import-id="html-import-320" data-template-id="img-164" src="https://flagcdn.com/h80/br.png" alt="Bandeira do Brasil">
+                            <span class="text-xl font-bold font-title text-yellow-400 canva-text" data-html-import-id="html-import-321" data-template-id="span-165" style="color: rgb(250, 204, 21); font-family: Oswald; font-weight: 700; font-size: 20px;">BRASIL</span>
+                        </div>
+                        
+                        <!-- Placar -->
+                        <div class="flex flex-col items-center justify-center w-1/3" data-html-import-id="html-import-322">
+                            <div class="flex items-center gap-4" data-html-import-id="html-import-323">
+                                <div class="w-14 h-16 bg-zinc-900 rounded-lg border border-white/10 flex items-center justify-center text-3xl font-extrabold text-yellow-400 shadow-[0_0_15px_rgba(255,215,0,0.1)] canva-container" data-html-import-id="html-import-324" data-template-id="div-166" style="background: rgb(24, 24, 27); color: rgb(250, 204, 21); font-weight: 800; font-size: 30px;">2</div>
+                                <span class="text-xl text-gray-500 font-light canva-text" data-html-import-id="html-import-325" data-template-id="span-167" style="color: rgb(107, 114, 128); font-weight: 300; font-size: 20px;">×</span>
+                                <div class="w-14 h-16 bg-zinc-900 rounded-lg border border-white/10 flex items-center justify-center text-3xl font-extrabold text-white canva-container" data-html-import-id="html-import-326" data-template-id="div-168" style="background: rgb(24, 24, 27); color: rgb(255, 255, 255); font-weight: 800; font-size: 30px;">1</div>
+                            </div>
+                            <span class="text-[10px] text-yellow-500 uppercase font-semibold mt-2 tracking-wider text-center canva-text" data-html-import-id="html-import-327" data-template-id="span-169" style="color: rgb(234, 179, 8); font-weight: 600; font-size: 10px;">PALPITE DO PLACAR</span>
+                        </div>
+
+                        <!-- Escócia -->
+                        <div class="flex flex-col items-center gap-2 w-1/3" data-html-import-id="html-import-328">
+                            <img class="w-14 h-9 rounded shadow-md border border-white/10 object-cover canva-image" onerror="this.outerHTML=getSvgFlag('scotland', 'w-14 h-9')" data-html-import-id="html-import-329" data-template-id="img-170" src="https://flagcdn.com/h80/gb-sct.png" alt="Bandeira da Escócia">
+                            <span class="text-xl font-bold font-title text-white canva-text" data-html-import-id="html-import-330" data-template-id="span-171" style="color: rgb(255, 255, 255); font-family: Oswald; font-weight: 700; font-size: 20px;">ESCÓCIA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="mt-6 text-gray-500 italic text-xs text-center canva-text" data-html-import-id="html-import-331" data-template-id="p-172" style="color: rgb(107, 114, 128); font-style: italic; font-size: 12px;">*As previsões consideram a correlação entre as riquezas nacionais e infraestrutura esportiva de alto rendimento.</p>
+        </div>
+
+    </div>
+
+    <!-- Controles Flutuantes -->
+    <div class="fixed bottom-6 right-6 flex gap-4 z-50" data-html-import-id="html-import-332">
+        <button onclick="prevSlide()" class="p-3 bg-zinc-900/90 hover:bg-zinc-800 rounded-full border border-white/10 transition shadow-lg text-white canva-button" data-html-import-id="html-import-333" data-template-id="button-173" style="background: rgba(24, 24, 27, 0.9); color: rgb(255, 255, 255); font-family: Montserrat; font-weight: 400; font-size: 16px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-left" aria-hidden="true" class="lucide lucide-chevron-left w-6 h-6" data-html-import-id="html-import-334"><path d="m15 18-6-6 6-6" data-html-import-id="html-import-335"></path></svg>
+        </button>
+        <button onclick="nextSlide()" class="p-3 bg-zinc-900/90 hover:bg-zinc-800 rounded-full border border-white/10 transition shadow-lg text-yellow-400 canva-button" data-html-import-id="html-import-336" data-template-id="button-174" style="background: rgba(24, 24, 27, 0.9); color: rgb(250, 204, 21); font-family: Montserrat; font-weight: 400; font-size: 16px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true" class="lucide lucide-chevron-right w-6 h-6" data-html-import-id="html-import-337"><path d="m9 18 6-6-6-6" data-html-import-id="html-import-338"></path></svg>
+        </button>
+    </div>
+
+    <!-- Barra de Progresso Horizontal -->
+    <div class="fixed top-0 left-0 h-1 bg-yellow-400 transition-all duration-300 z-50 canva-container" id="progress-top" style="width: 0%; background: rgb(250, 204, 21);" data-html-import-id="html-import-339" data-template-id="div-175"></div>
+
+    <script data-html-import-id="html-import-340">
+        lucide.createIcons();
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const progressTop = document.getElementById('progress-top');
+
+        // Gerador de Bandeiras em SVG (caso a API de bandeiras externa falhe de alguma forma)
+        function getSvgFlag(country, customClass = "w-8 h-5") {
+            const classStr = `class="${customClass} rounded shadow-sm object-cover inline-block"`;
+            if (country === 'morocco') {
+                return `<svg ${classStr} viewBox="0 0 900 600"><rect width="900" height="600" fill="#c1272d"/><polygon points="450,195 482,295 397,233 503,233 418,295" fill="none" stroke="#006233" stroke-width="24"/></svg>`;
+            } else if (country === 'haiti') {
+                return `<svg ${classStr} viewBox="0 0 500 300"><rect width="500" height="150" fill="#00209f"/><rect y="150" width="500" height="150" fill="#d21034"/><rect x="215" y="115" width="70" height="70" fill="#ffffff" /><circle cx="250" cy="150" r="15" fill="#006233" /></svg>`;
+            } else if (country === 'scotland') {
+                return `<svg ${classStr} viewBox="0 0 5 3"><rect width="5" height="3" fill="#005eb8"/><path d="M0,0 L5,3 M0,3 L5,0" stroke="#ffffff" stroke-width="0.6"/></svg>`;
+            } else if (country === 'brazil') {
+                return `<svg ${classStr} viewBox="0 0 720 504"><rect width="720" height="504" fill="#009b3a"/><polygon points="360,43.2 655.2,252 360,460.8 64.8,252" fill="#fdf11a"/><circle cx="360" cy="252" r="100.8" fill="#002776"/></svg>`;
+            }
+            return '';
+        }
+
+        // Renderizadores de Imagem de Fallback Garantido para fotos e capas
+        function setFallbackBg(img) {
+            img.onerror = null;
+            // Cria um gradiente dinâmico abstrato caso a imagem principal de fundo falhe
+            img.src = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600'><defs><linearGradient id='g' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%23111' /><stop offset='100%' stop-color='%23222' /></linearGradient></defs><rect width='100%' height='100%' fill='url(%23g)'/><circle cx='400' cy='300' r='150' fill='%2300ff80' opacity='0.05' filter='blur(40px)'/></svg>";
+        }
+
+        function setFallbackPhoto(img, country) {
+            img.onerror = null;
+            let title = "MARROCOS";
+            let color = "%23c1272d";
+            let icon = "🕌";
+            if (country === 'haiti') { title = "HAITI"; color = "%2300209f"; icon = "🏝️"; }
+            if (country === 'scotland') { title = "ESCÓCIA"; color = "%23005eb8"; icon = "🏰"; }
+
+            // Gera uma bela ilustração temática do país em SVG como alternativa de alta qualidade
+            img.src = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'><rect width='400' height='300' fill='${color}' opacity='0.25'/><rect x='10' y='10' width='380' height='280' fill='none' stroke='white' stroke-width='1' opacity='0.2'/><text x='50%25' y='45%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='50' opacity='0.8'>${icon}</text><text x='50%25' y='70%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='22' fill='white' letter-spacing='3'>${title}</text></svg>`;
+        }
+
+        function setFallbackPlayer(img, jerseyColor, playerName) {
+            img.onerror = null;
+            // Gera um design moderno de silhueta de jogador profissional
+            img.src = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 100 100'><rect width='100' height='100' fill='%231a1a1a'/><circle cx='50' cy='30' r='12' fill='${jerseyColor.replace('#', '%23')}'/><path d='M 30 75 Q 50 45 70 75 Z' fill='${jerseyColor.replace('#', '%23')}'/><text x='50%25' y='92%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='8' fill='white' font-weight='bold'>${playerName}</text></svg>`;
+        }
+
+        function updateSlides() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active-slide');
+                if (index === currentSlide) {
+                    slide.style.transform = 'translateX(0)';
+                    slide.classList.add('active-slide');
+                } else if (index < currentSlide) {
+                    slide.style.transform = 'translateX(-100%)';
+                } else {
+                    slide.style.transform = 'translateX(100%)';
+                }
+            });
+            const percentage = (currentSlide / (slides.length - 1)) * 100;
+            progressTop.style.width = `${percentage}%`;
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) { currentSlide++; updateSlides(); }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) { currentSlide--; updateSlides(); }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            else if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        updateSlides();
+    </script>
+
+<script src="/_sdk/editing_sdk.js"></script><script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a113d2b9a474275b',t:'MTc4MjM4ODk0NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>
